@@ -34,14 +34,6 @@
         ],
       },
       {
-        id: "admin-dashboard",
-        label: "admin-dashboard",
-        weeks: [
-          0, 0, 11, 0, 2, 0, 0, 0, 0, 2, 0, 0, 2, 5, 3, 0, 1, 0, 1, 0, 0, 1, 2,
-          6, 0, 0, 0,
-        ],
-      },
-      {
         id: "axiom",
         label: "axiom",
         weeks: [
@@ -945,64 +937,6 @@
         );
       });
       loop(rect(lift, 0), "f-soft f-accent");
-    },
-
-    console(svg, w) {
-      const n = gaussian(131);
-      const box = (x, y, bw, bh) =>
-        el(
-          "rect",
-          { class: "f-muted", x, y, width: bw, height: bh, rx: 12 },
-          svg
-        );
-      // Trend card.
-      box(24, 22, 258, 104);
-      let v = 0;
-      const pts = [];
-      for (let i = 0; i < 30; i++) {
-        v = 0.7 * v + n() * 6 + 0.6;
-        pts.push([42 + i * 7.7, 96 - v - i * 0.9]);
-      }
-      el("path", { class: "f-accent", d: polyline(pts) }, svg);
-      // Two bar summaries.
-      [22, 78].forEach((y, k) => {
-        box(298, y, w - 322, 48);
-        const widths = k ? [0.46, 0.74] : [0.82, 0.58];
-        widths.forEach((frac, j) => {
-          el(
-            "rect",
-            {
-              class: j ? "f-fill-muted" : "f-fill-line",
-              x: 312,
-              y: y + 14 + j * 13,
-              width: f1((w - 350) * frac),
-              height: 6,
-              rx: 3,
-            },
-            svg
-          );
-        });
-      });
-      // Thumbnail grid.
-      const cols = 8;
-      const size = (w - 48 - (cols - 1) * 10) / cols;
-      for (let r = 0; r < 2; r++) {
-        for (let c = 0; c < cols; c++) {
-          const picked = (r === 0 && c === 2) || (r === 1 && c === 5);
-          el(
-            "rect",
-            {
-              class: picked ? "f-soft f-accent" : "f-muted",
-              x: f1(24 + c * (size + 10)),
-              y: f1(142 + r * (size + 10)),
-              width: f1(size),
-              height: f1(size),
-              rx: 8,
-            },
-            svg
-          );
-        }
-      }
     },
 
     essay(svg, w) {

@@ -1,21 +1,26 @@
 ---
-import { getEntry, render } from "astro:content";
+import { getEntry } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
-import Breadcrumb from "@/components/Breadcrumb.astro";
-import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
 import config from "@/config";
+import {
+  opening,
+  turn,
+  week,
+  buildIntro,
+  builds,
+  outsideIntro,
+  outside,
+  talk,
+  contacts,
+} from "@/data/about";
 
 const about = await getEntry("pages", "about");
 
 if (!about) {
-  throw new Error(
-    "Missing content entry: `about.md` or `about.mdx` in `src/content/pages/`"
-  );
+  throw new Error("Missing content entry: `about.md` in `src/content/pages/`");
 }
-
-const { Content } = await render(about);
 ---
 
 <Layout
@@ -26,11 +31,332 @@ const { Content } = await render(about);
 >
   <Header />
 
-  <Breadcrumb />
+  <main id="main-content" class="wide-layout about-b">
+    <aside class="b-rail">
+      <h1 class="b-h1">{about.data.title}</h1>
+      <nav aria-label="On this page">
+        <ul class="b-toc">
+          <li><a href="#b-build">What I Build</a></li>
+          <li><a href="#b-outside">Outside the Terminal</a></li>
+          <li><a href="#b-talk">Let’s Talk</a></li>
+        </ul>
+      </nav>
+      <ul class="b-contact">
+        {
+          contacts.map(c => (
+            <li>
+              <a href={c.href}>{c.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
 
-  <Main pageTitle={about.data.title} class="app-prose">
-    <Content />
-  </Main>
+    <div class="b-body">
+      <figure class="b-fig tile bg-mist">
+        <svg
+          class="b-fig-wide"
+          viewBox="0 0 560 210"
+          role="img"
+          aria-label="Three estimates of one channel's effect. The attribution dashboard shows a large, narrow positive effect. The model shows a small positive effect with a wide interval. The holdout test is centered on no effect."
+        >
+          <line class="b-zero" x1="200" y1="18" x2="200" y2="176"></line>
+          <text class="b-axis" x="200" y="198" text-anchor="middle"
+            >no effect</text
+          >
+          <g>
+            <text class="b-lab" x="0" y="52">Attribution dashboard</text>
+            <line class="b-int" x1="430" y1="47" x2="500" y2="47"></line>
+            <circle class="b-pt" cx="465" cy="47" r="6"></circle>
+          </g>
+          <g>
+            <text class="b-lab" x="0" y="102">Model</text>
+            <line class="b-int" x1="190" y1="97" x2="360" y2="97"></line>
+            <circle class="b-pt" cx="268" cy="97" r="6"></circle>
+          </g>
+          <g>
+            <text class="b-lab" x="0" y="152">Holdout test</text>
+            <line class="b-int b-int-hold" x1="120" y1="147" x2="282" y2="147"
+            ></line>
+            <circle class="b-pt b-pt-hold" cx="200" cy="147" r="6"></circle>
+          </g>
+        </svg>
+        <svg
+          class="b-fig-narrow"
+          viewBox="0 0 320 250"
+          role="img"
+          aria-label="Three estimates of one channel's effect. The attribution dashboard shows a large, narrow positive effect. The model shows a small positive effect with a wide interval. The holdout test is centered on no effect."
+        >
+          <line class="b-zero" x1="90" y1="32" x2="90" y2="56"></line>
+          <line class="b-zero" x1="90" y1="106" x2="90" y2="130"></line>
+          <line class="b-zero" x1="90" y1="180" x2="90" y2="222"></line>
+          <text class="b-axis" x="90" y="244" text-anchor="middle"
+            >no effect</text
+          >
+          <text class="b-lab" x="0" y="22">Attribution dashboard</text>
+          <line class="b-int" x1="235" y1="44" x2="300" y2="44"></line>
+          <circle class="b-pt" cx="268" cy="44" r="6"></circle>
+          <text class="b-lab" x="0" y="96">Model</text>
+          <line class="b-int" x1="82" y1="118" x2="230" y2="118"></line>
+          <circle class="b-pt" cx="150" cy="118" r="6"></circle>
+          <text class="b-lab" x="0" y="170">Holdout test</text>
+          <line class="b-int b-int-hold" x1="20" y1="192" x2="160" y2="192"
+          ></line>
+          <circle class="b-pt b-pt-hold" cx="90" cy="192" r="6"></circle>
+        </svg>
+      </figure>
+
+      <p class="b-scene">{opening[0]}</p>
+      <p class="b-scene">{opening[1]}</p>
+      <p class="b-turn">{turn}</p>
+      <p class="b-p">{week}</p>
+
+      <section aria-labelledby="b-build">
+        <h2 id="b-build" class="b-h2">What I Build</h2>
+        <p class="b-p">{buildIntro}</p>
+        <ul class="b-rows">
+          {
+            builds.map(b => (
+              <li>
+                <h3 class="b-h3">
+                  {b.href ? <a href={b.href}>{b.name}</a> : b.name}
+                </h3>
+                <p>{b.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="b-outside tile bg-mist" aria-labelledby="b-outside">
+        <h2 id="b-outside" class="b-h2 b-h2-small">Outside the Terminal</h2>
+        <p class="b-p">{outsideIntro}</p>
+        <ul class="b-hobbies">
+          {
+            outside.map(o => (
+              <li>
+                <strong>{o.name}:</strong> {o.text}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section aria-labelledby="b-talk" class="b-talk">
+        <h2 id="b-talk" class="b-h2">Let’s Talk</h2>
+        <p class="b-p">{talk}</p>
+        <p class="b-actions">
+          <a class="btn-pill" href={contacts[0].href}>Email me</a>
+          <a class="text-link" href={contacts[1].href}>LinkedIn</a>
+          <a class="text-link" href={contacts[2].href}>GitHub</a>
+        </p>
+      </section>
+    </div>
+  </main>
 
   <Footer />
 </Layout>
+
+<style>
+  .about-b {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 44rem);
+    gap: clamp(32px, 6vw, 96px);
+    padding-block: clamp(40px, 6vw, 72px) clamp(64px, 8vw, 112px);
+    justify-content: center;
+  }
+  .b-rail {
+    position: sticky;
+    top: 88px;
+    align-self: start;
+  }
+  .b-h1 {
+    font-size: clamp(36px, 4vw, 48px);
+    line-height: 1.05;
+  }
+  .b-toc,
+  .b-contact {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+    display: grid;
+    gap: 8px;
+    font-size: 15px;
+  }
+  .b-toc a {
+    color: var(--foreground);
+    text-decoration: none;
+  }
+  .b-toc a:hover {
+    color: var(--accent);
+  }
+  .b-contact {
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .b-contact a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .b-contact a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .b-fig {
+    margin: 0 0 clamp(28px, 4vw, 40px);
+    padding: clamp(20px, 3vw, 32px);
+  }
+  .b-fig svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .b-lab {
+    font-size: 15px;
+    font-weight: 600;
+    fill: var(--foreground);
+    paint-order: stroke;
+    stroke: var(--surface-well);
+    stroke-width: 6px;
+    stroke-linejoin: round;
+  }
+  .b-axis {
+    font-size: 13px;
+    fill: var(--muted-foreground);
+  }
+  .b-zero {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 5;
+  }
+  .b-int {
+    stroke: var(--foreground);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .b-pt {
+    fill: var(--foreground);
+  }
+  .b-int-hold {
+    stroke: var(--accent);
+  }
+  .b-pt-hold {
+    fill: var(--accent);
+  }
+  .b-scene {
+    font-family: var(--font-display);
+    font-size: clamp(21px, 2.1vw, 25px);
+    line-height: 1.42;
+    letter-spacing: -0.016em;
+    max-width: 34em;
+    margin-bottom: 1em;
+    text-wrap: pretty;
+  }
+  .b-turn {
+    margin-top: 2rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border);
+    font-size: 19px;
+    line-height: 1.6;
+    max-width: 38em;
+  }
+  .b-p {
+    margin-top: 1em;
+    font-size: 17px;
+    line-height: 1.65;
+    max-width: 38em;
+  }
+  .b-h2 {
+    margin-top: clamp(48px, 6vw, 72px);
+    font-size: clamp(28px, 3.2vw, 36px);
+    line-height: 1.1;
+  }
+  .b-h2-small {
+    margin-top: 0;
+    font-size: clamp(24px, 2.6vw, 28px);
+  }
+  .b-rows {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+  }
+  .b-rows li {
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+  }
+  .b-rows li:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+  .b-h3 {
+    font-size: 19px;
+    line-height: 1.3;
+  }
+  .b-h3 a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .b-h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .b-rows p {
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+    max-width: 38em;
+  }
+  .b-outside {
+    margin-top: clamp(48px, 6vw, 72px);
+    padding: clamp(24px, 3.4vw, 40px);
+  }
+  .b-hobbies {
+    margin: 18px 0 0;
+    padding-left: 1.1em;
+    display: grid;
+    gap: 12px;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 38em;
+  }
+  .b-hobbies li::marker {
+    color: var(--accent);
+  }
+  .b-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 24px;
+    margin-top: 24px;
+  }
+  .b-fig-narrow {
+    display: none !important;
+  }
+  @media (max-width: 560px) {
+    .b-fig-wide {
+      display: none !important;
+    }
+    .b-fig-narrow {
+      display: block !important;
+    }
+  }
+  @media (max-width: 860px) {
+    .about-b {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .b-rail {
+      position: static;
+    }
+    .b-toc {
+      display: none;
+    }
+    .b-contact {
+      display: flex;
+      gap: 18px;
+      border-top: 0;
+      padding-top: 0;
+      margin-top: 12px;
+    }
+  }
+</style>

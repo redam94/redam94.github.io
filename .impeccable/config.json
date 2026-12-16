@@ -1,0 +1,27 @@
+{
+  "buildPath": "comp",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/index.html"
+        ],
+        "createdAt": "2026-12-16T05:16:22.623Z",
+        "reason": "critique Assessment B 2026-12-16: hits are full-width section bands with vertical padding and border-top divider rows (dl>div, ul.earlier li), not inset containers"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "public/index.html"
+        ],
+        "createdAt": "2026-12-16T05:16:22.793Z",
+        "reason": "DESIGN.md typography: display-size text (.flagship-tag 28px at 1.25, statement blockquote up to 56px at 1.10) is deliberately tight; body text stays 1.47"
+      }
+    ]
+  }
+}

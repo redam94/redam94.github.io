@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T05:04:37.135Z",
+  "title": "Design System: Matthew Reda",
+  "extensions": {
+    "colorMeta": {
+      "field-olive": {
+        "role": "primary",
+        "displayName": "Field Olive",
+        "tonalRamp": [
+          "#1d2112",
+          "#30371f",
+          "#434c2b",
+          "#606d3d",
+          "#86906c",
+          "#b0b69e",
+          "#d6d9cd",
+          "#eff0ec"
+        ]
+      },
+      "field-olive-bright": {
+        "role": "primary",
+        "displayName": "Field Olive Bright",
+        "tonalRamp": [
+          "#3b3e2b",
+          "#626848",
+          "#899164",
+          "#c3cf8f",
+          "#d1dbaa",
+          "#e1e7c7",
+          "#eff3e2",
+          "#f9faf4"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#090909",
+          "#0f0f10",
+          "#141416",
+          "#1d1d1f",
+          "#535355",
+          "#8e8e8f",
+          "#c4c4c5",
+          "#e8e8e9"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "tonalRamp": [
+          "#212123",
+          "#37373a",
+          "#4d4d51",
+          "#6e6e73",
+          "#919195",
+          "#b7b7b9",
+          "#d9d9db",
+          "#f1f1f1"
+        ]
+      },
+      "silver": {
+        "role": "neutral",
+        "displayName": "Silver",
+        "tonalRamp": [
+          "#303032",
+          "#515153",
+          "#717174",
+          "#a1a1a6",
+          "#b8b8bb",
+          "#d0d0d3",
+          "#e7e7e8",
+          "#f6f6f6"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "tonalRamp": [
+          "#3f3f41",
+          "#69696c",
+          "#939397",
+          "#d2d2d7",
+          "#dddde1",
+          "#e9e9eb",
+          "#f3f3f5",
+          "#fbfbfb"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Rule Dark",
+        "tonalRamp": [
+          "#141415",
+          "#212123",
+          "#2e2e30",
+          "#424245",
+          "#6f6f72",
+          "#a1a1a2",
+          "#cececf",
+          "#ececec"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "tonalRamp": [
+          "#4a4a4a",
+          "#7b7b7c",
+          "#acacad",
+          "#f5f5f7",
+          "#f7f7f9",
+          "#fafafb",
+          "#fcfcfd",
+          "#fefefe"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White"
+      },
+      "black": {
+        "role": "neutral",
+        "displayName": "Black"
+      },
+      "nav-glass": {
+        "role": "neutral",
+        "displayName": "Nav Glass"
+      },
+      "chart-gold": {
+        "role": "tertiary",
+        "displayName": "Chart Gold",
+        "tonalRamp": [
+          "#372803",
+          "#5c4306",
+          "#815e08",
+          "#b8860b",
+          "#c9a346",
+          "#dcc385",
+          "#ede0c0",
+          "#f8f3e7"
+        ]
+      },
+      "chart-steel": {
+        "role": "tertiary",
+        "displayName": "Chart Steel",
+        "tonalRamp": [
+          "#162129",
+          "#253745",
+          "#344c61",
+          "#4a6d8a",
+          "#7590a6",
+          "#a5b6c5",
+          "#d0d9e1",
+          "#edf0f3"
+        ]
+      },
+      "chart-rust": {
+        "role": "tertiary",
+        "displayName": "Chart Rust",
+        "tonalRamp": [
+          "#301510",
+          "#50231b",
+          "#703025",
+          "#a04535",
+          "#b77265",
+          "#d0a29a",
+          "#e6cfca",
+          "#f6eceb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one hero headline per page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section and group titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Tile and card headings."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Softer sentence under a headline."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Portfolio body text."
+      },
+      "body-prose": {
+        "displayName": "Body Prose",
+        "purpose": "Blog and About long-form reading."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Meta lines, captions, record rows."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Navigation links."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code and tabular numbers."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "brighten",
+        "value": "filter 0.2s ease",
+        "purpose": "Button hover brightening."
+      },
+      {
+        "name": "figure-highlight",
+        "value": "0.15s ease",
+        "purpose": "Stroke and label color change when a ridgeline is hovered or focused."
+      },
+      {
+        "name": "ridge-rise",
+        "value": "0.9s cubic-bezier(0.2, 0.7, 0.2, 1), staggered 45ms per ridge",
+        "purpose": "One-time entry of the hero ridgelines; disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "380px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "800px"
+      },
+      {
+        "name": "lg",
+        "value": "960px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid olive pill for the main action on light surfaces.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Read the documentation</a>",
+      "css": ".ds-btn-primary { display: inline-block; padding: 11px 22px; border-radius: 980px; background: #606d3d; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, \"Helvetica Neue\", Arial, sans-serif; font-size: 17px; line-height: 1.2; text-decoration: none; transition: filter 0.2s ease; } .ds-btn-primary:hover { filter: brightness(1.1); } .ds-btn-primary:focus-visible { outline: 2px solid #606d3d; outline-offset: 3px; }"
+    },
+    {
+      "name": "Primary Button on Dark",
+      "kind": "button",
+      "refersTo": "button-primary-on-dark",
+      "description": "Bright olive pill for actions inside black bands and dark tiles.",
+      "html": "<div class=\"ds-dark\"><a class=\"ds-btn-dark\" href=\"#\">Get in touch</a></div>",
+      "css": ".ds-dark { background: #000000; padding: 24px; border-radius: 28px; } .ds-btn-dark { display: inline-block; padding: 11px 22px; border-radius: 980px; background: #c3cf8f; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, \"Helvetica Neue\", Arial, sans-serif; font-size: 17px; line-height: 1.2; text-decoration: none; transition: filter 0.2s ease; } .ds-btn-dark:hover { filter: brightness(1.1); } .ds-btn-dark:focus-visible { outline: 2px solid #c3cf8f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "refersTo": "text-link",
+      "description": "Plain accent link paired with a button; underlines on hover.",
+      "html": "<a class=\"ds-link\" href=\"#\">Source on GitHub</a>",
+      "css": ".ds-link { color: #606d3d; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, sans-serif; font-size: 17px; text-decoration: none; } .ds-link:hover { text-decoration: underline; text-underline-offset: 3px; } .ds-link:focus-visible { outline: 2px solid #606d3d; outline-offset: 2px; border-radius: 4px; }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Sticky translucent bar with the name left and small links right.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\">Matthew Reda</a><ul class=\"ds-nav-links\"><li><a href=\"#\">Blog</a></li><li><a href=\"#\">Posts</a></li><li><a class=\"is-active\" href=\"#\">About</a></li><li><a href=\"#\">Portfolio</a></li></ul></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 22px; background: rgba(22, 22, 23, 0.8); backdrop-filter: saturate(180%) blur(20px); color: #f5f5f7; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, sans-serif; } .ds-nav-brand { color: #f5f5f7; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; } .ds-nav-links { display: flex; gap: 28px; margin: 0; padding: 0; list-style: none; font-size: 12px; } .ds-nav-links a { color: rgba(245, 245, 247, 0.8); text-decoration: none; } .ds-nav-links a:hover, .ds-nav-links a.is-active { color: #ffffff; } .ds-nav a:focus-visible { outline: 2px solid #c3cf8f; outline-offset: 2px; border-radius: 4px; }"
+    },
+    {
+      "name": "Project Tile",
+      "kind": "card",
+      "refersTo": "tile-dark",
+      "description": "Large rounded tile holding one project: title, tag line, chip and actions.",
+      "html": "<article class=\"ds-tile\"><h3>Second Brain</h3><p class=\"ds-tile-tag\">A networked statistics reference library.</p><span class=\"ds-chip\">Live</span><p class=\"ds-tile-actions\"><a href=\"#\">Browse the notes</a></p></article>",
+      "css": ".ds-tile { max-width: 520px; padding: clamp(28px, 3.4vw, 44px) clamp(24px, 3.4vw, 44px) 28px; border-radius: 28px; background: #000000; color: #f5f5f7; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Display\", Inter, sans-serif; } .ds-tile h3 { margin: 0; font-size: clamp(26px, 2.8vw, 32px); font-weight: 600; letter-spacing: -0.022em; } .ds-tile-tag { margin: 8px 0 16px; color: #a1a1a6; font-size: 19px; line-height: 1.3; } .ds-chip { display: inline-block; padding: 2px 10px; border-radius: 980px; background: rgba(195, 207, 143, 0.18); color: #c3cf8f; font-size: 14px; font-weight: 500; } .ds-tile-actions a { color: #c3cf8f; font-size: 17px; text-decoration: none; } .ds-tile-actions a:hover { text-decoration: underline; text-underline-offset: 3px; }"
+    },
+    {
+      "name": "Record",
+      "kind": "card",
+      "refersTo": "record",
+      "description": "Framed list of facts inside a tile, divided by hairlines.",
+      "html": "<dl class=\"ds-record\"><div><dt>Language</dt><dd>Python</dd></div><div><dt>Status</dt><dd>Active</dd></div><div><dt>License</dt><dd>MIT</dd></div></dl>",
+      "css": ".ds-record { max-width: 420px; margin: 0; padding: 6px 20px 8px; border: 1px solid #d2d2d7; border-radius: 18px; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, sans-serif; font-size: 14px; line-height: 1.35; } .ds-record div { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #d2d2d7; } .ds-record div:last-child { border-bottom: 0; } .ds-record dt { color: #6e6e73; } .ds-record dd { margin: 0; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Blog Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Mist pill that fills with olive on hover.",
+      "html": "<a class=\"ds-tag\" href=\"#\">bayesian</a>",
+      "css": ".ds-tag { display: inline-block; padding: 6px 16px; border-radius: 9999px; background: #f5f5f7; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, sans-serif; font-size: 16px; text-decoration: none; transition: background-color 0.15s, color 0.15s; } .ds-tag:hover { background: #606d3d; color: #ffffff; } .ds-tag:focus-visible { outline: 2px solid #606d3d; outline-offset: 2px; }"
+    },
+    {
+      "name": "Mist Panel",
+      "kind": "card",
+      "refersTo": "tile-light",
+      "description": "Soft grey rounded panel for lighter content in reading pages, as on the About page.",
+      "html": "<section class=\"ds-panel\"><h2>Outside the Terminal</h2><p>When I’m not debugging a sampler, I’m usually down an unrelated rabbit hole.</p></section>",
+      "css": ".ds-panel { max-width: 640px; padding: 4px clamp(20px, 4vw, 32px) 8px; border-radius: 28px; background: #f5f5f7; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, sans-serif; font-size: 16px; line-height: 1.65; } .ds-panel h2 { margin: 24px 0 12px; font-size: 24px; font-weight: 600; letter-spacing: -0.022em; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Measured Showroom",
+    "overview": "The work is shown the way a careful manufacturer shows a product: one thing at a time, on a calm stage, with plenty of room around it. Pages are built from full-width bands that alternate between white, mist and black. Each band holds one idea, introduced by a large, tightly set headline and a softer lede, then shown through a real artifact: a ridgeline plot, a line figure, a spec table, a record of facts. The interface stays out of the way so the evidence can lead.\n\nEverything is calm and exact. There is one accent color, Field Olive, and it marks what can be acted on or what the eye should land on in a figure. Depth comes from the change of surface, not from shadows. Shapes are soft (large tile radii, pill buttons) so the precision never reads as cold. Motion is rare and purposeful, such as the ridgelines rising once on entry, and it switches off under reduced motion.\n\nThe blog and About pages are the reading rooms of the same showroom: the same type, the same olive, the same mist panels, set in a single 48rem column for long-form reading with math, code and figures.",
+    "keyCharacteristics": [
+      "Alternating white, mist and black bands, one idea per band.",
+      "One accent, Field Olive, darker on light surfaces and brighter on dark ones.",
+      "Large semibold system display type with tight negative tracking.",
+      "Flat surfaces: no drop shadows anywhere.",
+      "Soft geometry: 28px tiles, 18px records, pill buttons and chips.",
+      "Figures drawn in thin single-weight lines with the accent reserved for the point being made."
+    ],
+    "rules": [
+      {
+        "name": "The One Voice Rule",
+        "body": "Field Olive is the only accent in the interface. If something needs emphasis and olive is already used nearby, use weight or size instead of another color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Same Hue Rule",
+        "body": "On dark surfaces the accent switches to Field Olive Bright; it never shifts toward another hue to gain contrast.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tight Display Rule",
+        "body": "The larger the type, the tighter the tracking: -0.035em on the hero, -0.022em on headings, -0.011em on body text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Numbers Rule",
+        "body": "Any number that is compared with another number uses tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Idea Per Band Rule",
+        "body": "A band introduces one thing. If a section needs two headlines, it is two bands.",
+        "section": "layout"
+      },
+      {
+        "name": "The No Shadow Rule",
+        "body": "Never add a drop shadow. If an element needs to stand apart, put it on a different surface or give it a hairline border.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do alternate white, mist and black bands, with one idea per band and clamp(72px, 10vw, 128px) of vertical padding.",
+      "Do use Field Olive for every actionable element on light surfaces and Field Olive Bright on dark ones.",
+      "Do show real artifacts (plots, figures, records, tables) as the evidence for each section.",
+      "Do keep reading text to roughly 60 to 75 characters per line.",
+      "Do show a 2px accent focus outline on every link and button.",
+      "Do honor reduced motion: any entry animation must switch off."
+    ],
+    "donts": [
+      "Don't add drop shadows; use a surface change or a hairline instead.",
+      "Don't introduce a second interface accent color; Chart Gold, Steel and Rust are for figures only.",
+      "Don't add new fonts; the system UI stack and ui-monospace cover every role.",
+      "Don't use sharp corners on tiles or panels; the system's radii are 28px, 18px and 16px.",
+      "Don't add a dark mode for the blog; the light theme is pinned on purpose."
+    ]
+  }
+}
