@@ -1,0 +1,103 @@
+---
+/**
+ * Revenue each budget policy forfeited in the hidden-gem market of the
+ * pymc-challenges notebook E142, as a share of what an oracle that knows the
+ * true curves would earn. Median of 20 seeds, numbers as printed in the
+ * notebook. No computed values.
+ */
+import Figure from "../Figure.astro";
+import { f1, scale } from "../lib";
+
+const left = 36;
+const right = 604;
+/** Bars stop short of the right edge, which holds the value labels. */
+const barsRight = 540;
+const xAt = scale(0, 20, left, barsRight);
+const zero = xAt(0);
+
+const rows = [
+  { label: "Greedy (the loop as it runs today)", value: 19.1, tone: "warn" },
+  { label: "Thompson sampling, matched budget", value: 19.2, tone: "warn" },
+  { label: "UCB, matched budget", value: 19.2, tone: "warn" },
+  { label: "Random shifts", value: 7.3, tone: "mid" },
+  { label: "Fixed rotation, ignoring the model", value: 7.2, tone: "mid" },
+  { label: "Directed exploration", value: 4, tone: "accent" },
+  { label: "Thompson sampling, every week", value: 3.2, tone: "accent" },
+].map((row, i) => {
+  const header = 30 + i * 46;
+  return {
+    ...row,
+    header,
+    barY: header + 8,
+    barWidth: f1(xAt(row.value) - zero),
+    text: row.tone === "mid" ? "muted" : row.tone,
+    delay: 200 + i * 180,
+  };
+});
+
+const barHeight = 14;
+const axisY = 352;
+const ticks = [0, 5, 10, 15, 20];
+---
+
+<Figure
+  replay
+  caption="Share of the oracle's revenue each policy forfeited over a year when the model starts out wrong about CTV (median of 20 seeds, from E142). The two textbook bandit rules did no better than the greedy loop; the policy that aimed its moves at what the model did not know found the channel in 19 of 20 seeds."
+>
+  <svg
+    viewBox="0 0 640 386"
+    role="img"
+    aria-label="Horizontal bars of revenue forfeited: greedy 19.1%, matched Thompson 19.2%, matched UCB 19.2%, random shifts 7.3%, fixed rotation 7.2%, directed exploration 4.0%, Thompson every week 3.2%."
+  >
+    {
+      ticks.map(tick => (
+        <g>
+          <line
+            x1={f1(xAt(tick))}
+            x2={f1(xAt(tick))}
+            y1="36"
+            y2={axisY}
+            class="f-grid"
+          />
+          <text
+            x={f1(xAt(tick))}
+            y={axisY + 20}
+            text-anchor="middle"
+            class="f-small f-text-muted f-num"
+          >
+            {`${tick}%`}
+          </text>
+        </g>
+      ))
+    }
+    <line x1={left} x2={right} y1={axisY} y2={axisY} class="f-axis"></line>
+
+    {
+      rows.map(row => (
+        <g class="fx-rise" style={`--d: ${row.delay}ms`}>
+          <text x={left} y={row.header} class="f-label">
+            {row.label}
+          </text>
+          <text
+            x={right}
+            y={row.header}
+            text-anchor="end"
+            class:list={["f-label f-num", `f-text-${row.text}`]}
+          >
+            {`${row.value.toFixed(1)}%`}
+          </text>
+          <rect
+            x={f1(zero)}
+            y={row.barY}
+            width={row.barWidth}
+            height={barHeight}
+            rx="3"
+            class={`f-fill-${row.tone}`}
+          />
+        </g>
+      ))
+    }
+
+    <line x1={zero} x2={zero} y1="32" y2={axisY} class="f-line"></line>
+  </svg>
+</Figure>
