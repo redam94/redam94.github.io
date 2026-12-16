@@ -1,0 +1,79 @@
+---
+title: "Eight New Causal Papers, Graded Against an Answer Key"
+author: Matthew Reda
+pubDatetime: 2026-12-16T13:00:00Z
+slug: eight-causal-papers-graded-against-an-answer-key
+draft: false
+tags:
+  - causal-inference
+  - bayesian
+  - pymc
+  - marketing-mix-modeling
+  - measurement
+  - experimental-design
+description: I turned eight December arXiv papers on causal inference into PyMC notebooks built around marketing problems with a known truth. Most methods did what their papers promised. The interesting parts are where they didn't, and how quietly the wrong answers arrived.
+---
+
+import ForfeitedRevenue from "@/components/figures/earning/ForfeitedRevenue.astro";
+
+Every Monday I get a short list of new arXiv papers on causal inference and identification. Reading a paper tells you what a method promises under its assumptions. It doesn't tell you what happens when you hand the method a client's campaign, where the assumptions hold partly, the sample is whatever the platform shared, and somebody in finance is waiting for one number. A wrong number from a new estimator looks exactly as confident as a right one, and it usually ends up as a prior in an MMM or a line in a budget deck before anyone finds out.
+
+So before a new method goes anywhere near a budget, I want to watch it work on a problem where I already know the answer. Each paper becomes a notebook in [PyMC Challenges](https://redam94.github.io/pymc-challenges/), built around a marketing question and simulated so the truth is sitting in a variable the estimator never sees. The last two digests produced eight of them, E138 to E145. I expected them to mostly reproduce the papers, and mostly they did. This post is about the places where they didn't, starting with the one closest to how many of us run MMMs today.
+
+## The loop that stops learning
+
+The setting of [E142](https://redam94.github.io/pymc-challenges/examples/E142_the_loop_that_stops_learning.html) will be familiar to anyone who has put an MMM into production. A retailer refits its model every Monday on everything observed so far. An optimizer reads the fitted saturation curves and splits next week's \$100k across TV, paid social and CTV, and the buying team spends that split. Nobody overrides it, because the split looks sensible and has barely moved in months. At a quarterly review, a data scientist suggests that about one week in ten the team should move a slice of budget away from the recommendation on purpose, so the model sees spend at levels it hasn't seen before. Finance asks what that costs and what it buys.
+
+Orduz and De Rosa ([arXiv 2612.13736](https://arxiv.org/abs/2612.13736)) study exactly this loop. A greedy optimizer keeps each channel at one point on its curve, so spend stops varying and the uncertainty about where each curve bends stops shrinking. They compare eight budget policies in a six-channel simulated market over 20 seeds. I rebuilt it smaller, with three channels, and replaced the weekly refit with an exact grid posterior that I checked against NUTS. That brought each refit down to about a millisecond, which is what makes 20 seeds of 52 weeks for seven policies affordable on a laptop.
+
+The first market is stationary and the model is right about it. Greedy forfeited 0.8% of the revenue an oracle with the true curves would earn, the same as the paper. Directed exploration, which spends its exploration weeks on the move where the model's posterior curves disagree most, cost a further percentage point. The paper put that premium at 0.3 to 0.4 points; mine was larger because with only three channels each \$25k slice is a bigger share of the plan. In money, directed exploration gave up about \$164k a year against a greedy loop earning \$15.6M, and bought a better estimate of where TV's curve bends (46% of the starting uncertainty removed against 33% for greedy). In a market that never changes, nobody needs that knowledge. If the notebook had stopped there, the answer to finance would have been to leave the loop alone.
+
+The second market is where it gets interesting. CTV has run at \$2k a week for two years, the model's prior says it is weak, and in truth it deserves almost a third of the budget. Greedy forfeited 19% of the attainable revenue, and in 19 of 20 seeds it ended the year still spending \$2k to \$3k a week on CTV. Its posterior for CTV at week 52 was exactly as wide as the prior. Two years of spend at one point on a curve say nothing about the rest of it, and a greedy optimizer never asks. Directed exploration found the gem in 19 of 20 seeds, usually within ten to fifteen weeks, and forfeited 4.0%, the same figure the paper reports. In this market's dollars that is about \$2.7M a year recovered.
+
+What I didn't expect was the textbook bandit rules. The paper found UCB among the best policies in this market. In my version, Thompson sampling and UCB with a matched exploration budget both forfeited 19% at the median, no better than greedy. Thompson funded CTV in 5 seeds and UCB in 8.
+
+<ForfeitedRevenue />
+
+The reason shows up in the very first week's menu of moves. After two years of history the model is confident about the split it has been running, \$278k a week with a posterior sd of \$5k. It expects moving \$25k from TV to CTV to cost \$42k a week. In truth that move gains \$54k. It also carries the largest posterior sd on the menu, \$32k, which is why directed exploration ranks it first. UCB adds 1.5 sd to the expected loss and still lands about \$1k below the recommendation, while a \$10k shuffle from TV to paid social scores \$5k above it. So UCB spends its exploration weeks moving money between two channels it already understands. A weight of 2 instead of 1.5 would have flipped that ranking, which explains why UCB found the gem in some seeds and not others. Both bandit rules score moves in revenue, and revenue is exactly where a wrong prior misleads them. Directed exploration scores moves in ignorance, and a confident prior can't hide ignorance from it.
+
+The payoff for the MMM lead is that the two markets look identical from the desk: a split that hasn't moved in months. The stationary premium is insurance against the second market, and the signal to watch is one the paper suggests. If the half-saturation intervals stop shrinking quarter on quarter while some channel sits at its floor, the loop has stopped learning about the channel that matters most. One more limit showed up in a third market with a mid-year shift: a model that averages 130 weeks of old evidence recovers slowly whatever the policy, so exploration needs a model that is allowed to forget.
+
+## Seven more, and the surprise in each
+
+### The lift test ended before the revenue arrived
+
+In [E138](https://redam94.github.io/pymc-challenges/examples/E138_lift_test_ended_too_soon.html), a meal-kit brand's clean-room lift test shows one extra site visit per exposed user, then the clean room closes and nobody can join exposure to twelve-month revenue. Finance's bar is \$15 a year per exposed user. Liu and Ghassami ([arXiv 2612.00715](https://arxiv.org/abs/2612.00715)) bridge the two files with an instrument in the CRM, here a randomized reminder email. The effect through visits came out at \$12.0 in every world I simulated, within ten cents of the truth. The industry shortcut, revenue regressed on visits times the lift, said \$18.6 in one world and \$12.5 in the other, against a true \$22. The direct effect is where it broke. When an unmeasured purchase intent also drove revenue, the covariance formula returned \$86 for a true \$10, with clean diagnostics and passing predictive checks. What goes to finance is a tipping point: the campaign pays for itself if exposure is worth at least \$3 a year through channels other than visits.
+
+### Two studies, each seeing half the picture
+
+In [E139](https://redam94.github.io/pymc-challenges/examples/E139_two_studies_one_interval.html), a platform lift study and a clean-room study measure the same video campaign, and each loses outcomes in a different arm, so each only bounds the lift. Their intersection is tighter than either, which is the point of Balaji and Lehmann ([arXiv 2612.04164](https://arxiv.org/abs/2612.04164)). The trap is that intersecting two 90% intervals isn't a 90% interval: each end covers about 90% instead of 95%. The Šidák intersection fixes that and gave 1.0 to 3.3 points, \$19 to \$64 per incremental trial against a \$50 break-even. My detour was the cleverer sample-split combination. It kept its promise but was the widest valid interval in every setting I tried, and different random splits of the same data moved its upper end from 3.1 to 3.6 points. Reporting the shorter of the two valid intervals after looking dropped coverage at one end to 92%, against the 95% it promised. The cheapest fix is a clean room twice the size, which raises the chance of showing payback from about half to three in four.
+
+### Exposed, but not on the list
+
+In [E140](https://redam94.github.io/pymc-challenges/examples/E140_exposed_but_not_on_the_list.html), the platform's exposure log matches to the CRM for only about half of the exposed customers, so everyone unmatched is a mix of exposed and unexposed. Against a true effect of \$10.08, the raw matched-versus-unmatched gap said \$15.6 and the covariate-adjusted one \$7.7, wrong in opposite directions for two different reasons. Lee and Choi ([arXiv 2612.06966](https://arxiv.org/abs/2612.06966)) borrow the positive-unlabelled idea from machine learning and recover \$10.2 when the match rate is known. The catch is that the data carry nothing about the match rate beyond a lower bound: its posterior was the audit prior, unchanged. With a 60-person audit the effect spans \$8.5 to about \$12.7, so what belongs in the MMM is a curve of the effect against the match rate, plus a case for a bigger audit.
+
+### When friends get the offer
+
+[E141](https://redam94.github.io/pymc-challenges/examples/E141_spillovers_over_three_waves.html) follows a grocery app's "bring a friend" offer, whose expansion from 30% to 55% of customers is pitched entirely on spillover. A Bayesian g-formula put the spillover at about \$14 of month-three spend for a customer kept on the offer (truth \$13.50), and the localized doubly robust estimator of Li and Liu ([arXiv 2612.07015](https://arxiv.org/abs/2612.07015)) agreed on the sign and the order of magnitude with far fewer assumptions. The memorable result came from the model most measurement stacks use by default. A model that assumes no interference returned a spillover of exactly zero with a perfectly narrow posterior and perfect sampler diagnostics, which would have told finance the expansion was pure cost. The doubly robust estimate refused that zero, at the price of four times the spread.
+
+### When the whole distribution moves
+
+In [E143](https://redam94.github.io/pymc-challenges/examples/E143_when_the_whole_distribution_moves.html), a retailer tests free shipping over \$50 in one metro, and finance wants the share of orders above \$50, because topping up a \$44 basket and subsidizing a \$70 one leave different shapes. Kurisu, Zhou, Otsu and Mueller ([arXiv 2612.10472](https://arxiv.org/abs/2612.10472)) extend synthetic control to whole distributions using Wasserstein geometry. My first attempt followed the paper's main definition and estimated 2.3 points against a true 4.7. Part of that gap was the target itself: averaging quantile functions across weeks smears a pile that sits at a fixed dollar amount. Estimating week by week gave about 3 points (90% interval 0.4 to 5.6), with the topping-up bump visible just below the threshold, while average order value barely moved. The intervals were the weak spot, covering 74% to 89% of the time against a nominal 90%.
+
+### Riders on the front door
+
+[E144](https://redam94.github.io/pymc-challenges/examples/E144_riders_on_the_front_door.html) asks which logged variables can join a front-door mediator set when purchase intent confounds exposure and spend. Freni, Henckel and Weichwald ([arXiv 2612.17270](https://arxiv.org/abs/2612.17270)) give necessary and sufficient graphical conditions. Riders that look alike in the log behave very differently: an app install was harmless, a newsletter sign-up pulled a \$4.8 effect to \$4.1, a product review pushed it to \$6.4, and leaving a store visit out halved a \$9.6 effect. The posterior predictive check passed for the broken newsletter model, and a million customers only tightened the interval around the wrong number. Their selection theorem, run on the whole log, gave \$9.47 against \$9.6, where "use everything" gave \$10.39.
+
+### An instrument you only half trust
+
+In [E145](https://redam94.github.io/pymc-challenges/examples/E145_an_instrument_you_only_half_trust.html), a competitor's holdout test randomly raises our exposure rate, which looks like a perfect instrument, except that a rival's ads vanishing also nudges our customers to buy directly. Divided by a first stage of 0.2, a one-point direct lift made the Wald estimate 14 points, precise and twice the true 7. The closed-form bounds of Acerenza, Bartalotti, Wich and Kreider ([arXiv 2612.17164](https://arxiv.org/abs/2612.17164)) barely beat Manski's no-assumption bounds here. Solving their Proposition 5 as a small linear program did the real work: it capped the effect at about 16 points, below the platform's reported 19 in every posterior draw. It can rule out the platform's number. It can't show the campaign worked, because the floor stayed at Manski's.
+
+## What the eight have in common
+
+Line the failures up and they share one feature: none of them announced itself. The \$86 direct effect, the certain zero spillover and the broken newsletter model all came with clean sampler diagnostics, and their predictive checks passed. A million customers only tightened the front-door interval around the wrong number, and the Wald estimate excluded the truth with a standard error of under two points. Diagnostics tell you whether [the sampler did its job](/posts/read-the-diagnostics-first/). Whether the answer means anything is decided by [the assumptions](/posts/the-assumptions-are-the-model/), and a simulation with an answer key is the only place I know to watch an assumption fail while the diagnostics stay green.
+
+The second pattern is what survived as the deliverable, and it was rarely a point estimate. It was a tipping point in E138, an interval with one sentence per end in E139, a curve against an unknown match rate in E140, a ceiling in E145. Each is less satisfying than a single ROI. Each is something I could defend in a room.
+
+The third is that the cheapest fix almost always sat in the study design. Keep the hashed exposure table for a year. Double the clean room. Stratify the match-rate audit. Randomize the offer share across clusters of friends. Run your own holdout. Keep a small, aimed exploration budget switched on. Better estimators were useful in every notebook, and in every one the stronger move was collecting the data that made them unnecessary.
+
+All eight notebooks are executed and on the [examples page](https://redam94.github.io/pymc-challenges/examples.html), each with a "where it breaks" section and a list of things to try. They are simulations written from my reading of the papers, so where my numbers differ from a paper's, my simplifications are the first suspect. The papers deserve the last word on their methods; the notebooks are where I find out what those methods do with a marketing problem before a client's budget finds out for me.
